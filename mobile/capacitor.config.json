@@ -1,0 +1,16 @@
+{
+  "appId": "org.kambovetabernacle.regie",
+  "appName": "Régie Kambove TV",
+  "webDir": "www",
+  "server": {
+    "url": "https://regie.kambovetabernacle.org",
+    "errorPath": "erreur.html",
+    "allowNavigation": [
+      "regie.kambovetabernacle.org",
+      "*.cloudflareaccess.com"
+    ]
+  },
+  "android": {
+    "backgroundColor": "#0f172a"
+  }
+}
