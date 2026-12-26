@@ -1,0 +1,48 @@
+{
+  "name": "regie-kambove-tv",
+  "productName": "Régie Kambove TV",
+  "version": "1.0.0",
+  "description": "Régie Kambove TV pour ordinateur",
+  "author": "Kambove Tabernacle",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "org.kambovetabernacle.regie",
+    "productName": "Régie Kambove TV",
+    "files": [
+      "main.js",
+      "erreur.html",
+      "build/icon.png"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "regie-kambove-tv-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Régie Kambove TV"
+    }
+  }
+}

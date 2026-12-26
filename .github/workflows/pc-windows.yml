@@ -1,0 +1,47 @@
+name: PC Windows
+
+# Compile l'installateur Windows et le publie dans la release « pc »
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/pc-windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Dépendances
+        run: npm install --no-audit --no-fund
+
+      - name: Compilation de l'installateur
+        run: npm run dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regie-kambove-tv-windows
+          path: desktop/dist/regie-kambove-tv-setup.exe
+
+      - name: Publication (release « pc »)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete pc --yes --cleanup-tag || true
+          gh release create pc dist/regie-kambove-tv-setup.exe \
+            --title "Application PC (Windows) — Régie Kambove TV" \
+            --notes "Compilée automatiquement depuis le commit ${GITHUB_SHA::7}."
